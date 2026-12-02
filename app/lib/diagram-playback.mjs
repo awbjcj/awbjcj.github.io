@@ -9,6 +9,7 @@ export function mountDiagramPlayback(figure) {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
   const route = [...figure.querySelectorAll('[data-playback-order]')].sort((a, b) => Number(a.dataset.playbackOrder) - Number(b.dataset.playbackOrder));
   let animation;
+  let highlights = [];
   let state = 'ready';
 
   function show(next, announce = true) {
@@ -25,10 +26,21 @@ export function mountDiagramPlayback(figure) {
 
   function start() {
     if (media.matches) return;
-    animation?.cancel();
+    clearAnimations();
     const frames = [];
+    const duration = route.length * 1200;
     // Short invisible gaps distinguish separate messages and node processing.
     route.forEach((path, index) => {
+      const idle = { stroke: 'var(--flow-line)', strokeWidth: 1.2 };
+      const active = { stroke: 'var(--accent-ink)', strokeWidth: 3 };
+      highlights.push(path.animate([
+        { ...idle, offset: 0 },
+        { ...idle, offset: index / route.length },
+        { ...active, offset: (index + .12) / route.length },
+        { ...active, offset: (index + .8) / route.length },
+        { ...idle, offset: (index + 1) / route.length },
+        { ...idle, offset: 1 },
+      ], { duration }));
       const length = path.getTotalLength();
       for (let sample = 0; sample <= 32; sample++) {
         const progress = sample / 32;
@@ -37,27 +49,40 @@ export function mountDiagramPlayback(figure) {
       }
     });
     frames.push({ ...frames[frames.length - 1], offset: 1, opacity: 0 });
-    animation = token.animate(frames, { duration: route.length * 760, iterations: 1, easing: 'linear' });
-    animation.onfinish = () => show('done');
+    animation = token.animate(frames, { duration, iterations: 1, easing: 'linear' });
+    animation.onfinish = () => { clearAnimations(); show('done'); };
     show('running');
+  }
+  function clearAnimations() {
+    if (animation) animation.onfinish = null;
+    animation?.cancel();
+    highlights.forEach(effect => effect.cancel());
+    highlights = [];
+  }
+  function pause() {
+    animation.pause();
+    highlights.forEach(effect => effect.pause());
+    show('paused');
   }
   function toggle() {
     if (media.matches) return;
-    if (state === 'running') { animation.pause(); show('paused'); }
-    else if (state === 'paused') { animation.play(); show('running'); }
+    if (state === 'running') pause();
+    else if (state === 'paused') { animation.play(); highlights.forEach(effect => effect.play()); show('running'); }
     else start();
   }
-  function preferencesChanged() { const active = state === 'running' || state === 'paused'; animation?.cancel(); show('ready', active); }
+  function preferencesChanged() { const active = state === 'running' || state === 'paused'; clearAnimations(); show('ready', active); }
   function visibilityChanged() {
-    if (document.hidden && state === 'running') { animation.pause(); show('paused'); }
+    if (document.hidden && state === 'running') pause();
   }
   play.addEventListener('click', toggle);
   replay.addEventListener('click', start);
   media.addEventListener('change', preferencesChanged);
   document.addEventListener('visibilitychange', visibilityChanged);
+  figure.dataset.playbackEnhanced = 'true';
   show('ready', false);
   return () => {
-    animation?.cancel();
+    clearAnimations();
+    delete figure.dataset.playbackEnhanced;
     play.removeEventListener('click', toggle);
     replay.removeEventListener('click', start);
     media.removeEventListener('change', preferencesChanged);

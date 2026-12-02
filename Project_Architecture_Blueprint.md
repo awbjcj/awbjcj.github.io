@@ -99,7 +99,7 @@ SVG titles and descriptions name the complete view. A labeled, focusable scroll
 region keeps the font-relative reading canvas (595px at default settings) at readable size on phones. Keyboard users
 can pan with arrow keys; the document itself does not overflow sideways. A full
 atlas link offers a wider reading surface and a direct anchor for the project
-and language. Printing fits the complete diagram to the page.
+and language. Narrow frames also offer a fit-to-width checkbox. A text list identifies each connection in source order. Printing fits the complete diagram to the page.
 
 Body text is 17px across screen sizes, with 1.75 line spacing; Chinese
 uses 1.85. Rendered diagram titles match body text at 17px; details are approximately 16px, and relationship labels and legends 15px. The complete canvas scales with browser font preferences, preserving wrapping and geometry. Long project titles put their subtitles on
@@ -114,7 +114,7 @@ node, relationship, label, and outcome is visible before JavaScript runs.
 2. The shared controller binds only to that figure and enables playback when
    reduced motion is off.
 3. Play samples the authored route and animates one decorative token using
-   transform and opacity. It runs once for 760ms per relationship.
+   transform and opacity. The corresponding edge thickens during its 1.2-second leg.
 4. Pause preserves the current position; resume continues; replay starts again.
 5. Completion hides the token. Page hiding pauses it. A reduced-motion change
    cancels playback, and component cleanup cancels the animation and listeners.
@@ -147,8 +147,7 @@ initializer's ordering and handles the documented Windows/Node build-exit case.
 `.github/workflows/deploy-pages.yml` runs content, type, lint, build, rendered HTML,
 and browser checks on pushes to `main`, then uploads and deploys the Pages artifact.
 The workflow owns deployment; there is no long-running portfolio application
-server in production. Font files are local on the portfolio. The standalone
-atlas uses Google Fonts as its only external asset dependency.
+server in production. The portfolio and atlas share locally hosted font files.
 
 ## Extending the casebook
 

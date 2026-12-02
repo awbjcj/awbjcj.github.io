@@ -5,4 +5,4 @@ export { LiveProductsSection } from "./live-products-section";
 export { PrinciplesSection, ToolkitSection } from "./principles-section";
 export { ProjectsSection } from "./projects-section";
 export { ResumeSection } from "./resume-section";
-export { SiteFooter, SiteHeader } from "./site-chrome";
+export { Masthead, SiteFooter, SiteHeader } from "./site-chrome";

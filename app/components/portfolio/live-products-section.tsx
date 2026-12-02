@@ -24,9 +24,14 @@ export function LiveProductsSection() {
                   {product.facts.map((fact) => <li key={fact}>{fact}</li>)}
                 </ul>
 
-                {product.trial ? (
+                <a className="live-action" href={product.href} target="_blank" rel="noreferrer">
+                  {product.actionLabel} <ArrowIcon /><ExternalLinkHint />
+                </a>
+
+                {product.trial ? <details className="trial-disclosure">
+                  <summary>{product.trial.heading}</summary>
                   <form className="trial-form" action={product.trial.action} method="get" target="_blank" rel="noreferrer">
-                    <p className="trial-heading">{product.trial.heading}</p>
+                    <p className="trial-note">{product.trial.note}</p>
                     <div className="trial-fields">
                       <label htmlFor={`${fieldIdPrefix}-name`}>
                         <span>{product.trial.nameField}</span>
@@ -40,13 +45,8 @@ export function LiveProductsSection() {
                     <button className="button button-primary" type="submit">
                       {product.trial.submitLabel} <ArrowIcon /><ExternalLinkHint destination="registration" />
                     </button>
-                    <p className="trial-note">{product.trial.note}</p>
                   </form>
-                ) : null}
-
-                <a className="live-action" href={product.href} target="_blank" rel="noreferrer">
-                  {product.actionLabel} <ArrowIcon /><ExternalLinkHint />
-                </a>
+                </details> : null}
               </article>
             );
           })}

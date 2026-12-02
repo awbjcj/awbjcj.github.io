@@ -1,6 +1,7 @@
 "use client";
-export type TechnicalIconName = "file" | "user" | "shield" | "layers" | "branch" | "mail" | "code" | "pin" | "check" | "cross" | "app" | "globe";
+export type TechnicalIconName = "file" | "user" | "shield" | "layers" | "branch" | "mail" | "code" | "pin" | "check" | "cross" | "app" | "globe" | "lock";
 const paths: Record<TechnicalIconName, readonly string[]> = {
+  lock: ["M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3"],
   file: ["M6 3h8l4 4v14H6z", "M14 3v5h5M9 12h6M9 16h6"],
   user: ["M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0", "M4 21v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3"],
   shield: ["M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7z", "m8 12 3 3 5-6"],

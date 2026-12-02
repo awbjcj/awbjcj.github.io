@@ -12,7 +12,7 @@ export function ResumeSection() {
       <div className="wrap">
         <SectionHeading {...section} />
         <div className="resume-layout">
-          <aside className="resume-aside">
+          <div className="resume-aside">
             <a className="button button-primary resume-download" href={contact.resumeFile} download>
               {section.downloadLabel}
             </a>
@@ -21,10 +21,15 @@ export function ResumeSection() {
               <div><dt>{section.focusLabel}</dt><dd>{profile.title}</dd></div>
               <div><dt>{section.statusLabel}</dt><dd>{profile.availability}</dd></div>
             </dl>
-          </aside>
+            <nav className="resume-index" aria-label={section.label}>
+              <a href="#resume-experience">{section.experienceLabel}</a>
+              <a href="#resume-education">{section.educationLabel}</a>
+              <a href="#resume-publications">{section.publicationsLabel}</a>
+            </nav>
+          </div>
 
           <div className="resume-main">
-            <h3 className="resume-group-label">{section.experienceLabel}</h3>
+            <h3 className="resume-group-label" id="resume-experience">{section.experienceLabel}</h3>
             <ol className="resume-timeline">
               {resume.roles.map((role, index) => (
                 <li className="resume-entry" key={index}>
@@ -44,7 +49,7 @@ export function ResumeSection() {
               ))}
             </ol>
 
-            <h3 className="resume-group-label">{section.educationLabel}</h3>
+            <h3 className="resume-group-label" id="resume-education">{section.educationLabel}</h3>
             <ol className="resume-timeline">
               {resume.education.map((entry, index) => (
                 <li className="resume-entry" key={index}>
@@ -58,7 +63,7 @@ export function ResumeSection() {
               ))}
             </ol>
 
-            <h3 className="resume-group-label">{section.publicationsLabel}</h3>
+            <h3 className="resume-group-label" id="resume-publications">{section.publicationsLabel}</h3>
             <ol className="resume-timeline">
               {resume.publications.map((publication, index) => (
                 <li className="resume-entry" key={index}>

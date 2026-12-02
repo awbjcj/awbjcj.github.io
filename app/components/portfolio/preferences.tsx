@@ -72,7 +72,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
 
 export function useContent() {
   const content = useContext(ContentContext);
-  return { ...content, profile: content.siteConfig.profile, contact: content.siteConfig.contact };
+  const locale: Locale = content === chinese ? "zh-CN" : "en";
+  return { ...content, locale, profile: content.siteConfig.profile, contact: content.siteConfig.contact };
 }
 
 export function PreferenceControls() {

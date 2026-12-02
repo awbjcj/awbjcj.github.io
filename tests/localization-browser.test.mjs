@@ -71,7 +71,7 @@ const copy = {
 const projectIds = ["vsda", "release", "resume", "requirements", "enterprise", "food"];
 
 test("renders every featured project and the résumé in both languages at desktop and mobile widths", async () => {
-  for (const width of [1440, 768, 375, 320]) {
+  for (const width of [1440, 1024, 768, 375, 320]) {
     for (const locale of ["en", "zh-CN"]) {
       for (const theme of ["light", "dark"]) {
         const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
@@ -229,7 +229,6 @@ test("the standalone bilingual atlas has isolated playback and a complete no-Jav
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
   try {
     const page = await context.newPage();
-    await page.route("https://fonts.googleapis.com/**", route => route.abort());
     await page.goto(`${baseUrl}/project-architectures.html`, { waitUntil: "domcontentloaded" });
     assert.equal(await page.locator("[data-project-diagram]").count(), 12);
     const english = page.locator("#vsda-en [data-project-diagram]");
@@ -243,15 +242,54 @@ test("the standalone bilingual atlas has isolated playback and a complete no-Jav
     assert.equal(await chinese.getAttribute("data-playback-state"), "running");
     assert.equal(await english.getAttribute("data-playback-state"), "paused");
   } finally { await context.close(); }
-  const staticContext = await browser.newContext({ javaScriptEnabled: false });
+  const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   try {
     const page = await staticContext.newPage();
-    await page.route("https://fonts.googleapis.com/**", route => route.abort());
     await page.goto(`${baseUrl}/project-architectures.html`, { waitUntil: "domcontentloaded" });
     assert.equal(await page.locator("svg.project-diagram").count(), 12);
     assert.equal(await page.locator("#food-en .diagram-edge[data-from]").count(), 8);
     assert.equal(await page.locator("#vsda-en [data-diagram-play]").isDisabled(), true);
+    const figure = page.locator("#vsda-en figure");
+    await figure.getByLabel("Fit full diagram").check();
+    const fits = () => figure.locator(".diagram-scroll").evaluate(el => el.scrollWidth <= el.clientWidth);
+    assert.ok(await fits(), "the whole drawing fits without script");
+    await figure.getByLabel("Fit full diagram").uncheck();
+    assert.equal(await fits(), false, "reading-size mode restores local panning");
+    await figure.locator("summary").click();
+    assert.match(await figure.locator("details[open] li").first().innerText(), /Interactive task.*LangGraph supervisor/);
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "the atlas language navigation wraps at double text size");
   } finally { await staticContext.close(); }
+});
+
+test("portfolio and atlas navigation preserve the project language, theme and visible destination", async () => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${baseUrl}/?lang=zh-CN`, { waitUntil: "networkidle" });
+    await page.locator(".theme-toggle").click();
+    await page.locator("#case-tab-enterprise").click();
+    await page.locator(".case-actions a[href='#case-architecture']").click();
+    const headerBottom = await page.locator(".site-header").evaluate(el => el.getBoundingClientRect().bottom);
+    assert.ok(await page.locator("#case-architecture").evaluate(el => el.getBoundingClientRect().top) >= headerBottom);
+    await page.locator(".diagram-overview-link").click();
+    assert.equal(new URL(page.url()).hash, "#enterprise-zh-CN");
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    const chapter = page.locator("#enterprise-zh-CN");
+    assert.equal(await chapter.locator("h3").textContent(), "企业自动化工作流");
+    await chapter.locator(".diagram-overview-link").click();
+    assert.equal(new URL(page.url()).hash, "#index-zh-CN");
+    await page.locator("#index-zh-CN a[href*='?lang=zh-CN']").click();
+    await page.waitForFunction(() => document.documentElement.lang === "zh-CN");
+    const contact = page.locator("header nav a[href='#contact']");
+    await contact.click();
+    await page.waitForFunction(() => document.querySelector('header a[href="#contact"]').getAttribute("aria-current") === "location");
+    await page.keyboard.press("Control+k");
+    assert.ok(await page.locator("dialog input").evaluate(input => input === document.activeElement));
+    await page.keyboard.press("Escape");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "contact");
+  } finally { await context.close(); }
 });
 
 

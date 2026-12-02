@@ -2,9 +2,10 @@
 
 import { useContent } from "./preferences";
 import { ExternalLink, SectionHeading } from "./primitives";
+import { featuredProjectIds } from "../../content/casebook.config";
 
 export function ProjectsSection() {
-  const { projects, siteConfig } = useContent();
+  const { projects, siteConfig, locale, casebook } = useContent();
   const { projects: section } = siteConfig.sections;
 
   return (
@@ -30,6 +31,11 @@ export function ProjectsSection() {
                   {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
                 </ul>
                 <div className="project-links">
+                  {featuredProjectIds.some(id => id === project.id) && (
+                    <ExternalLink href={`/project-architectures.html#${project.id}-${locale}`}>
+                      {casebook.labels.architecture}
+                    </ExternalLink>
+                  )}
                   {project.live ? (
                     <ExternalLink className="project-link project-link-live" href={project.live.href}>
                       {project.live.label}

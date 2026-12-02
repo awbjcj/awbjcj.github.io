@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script data-local-history-init="true" dangerouslySetInnerHTML={{ __html: `(function(){var path=location.pathname;window.addEventListener('popstate',function(e){if(location.pathname!==path)return;e.stopImmediatePropagation();window.dispatchEvent(new CustomEvent(${JSON.stringify(localHistoryEvent)},{detail:e.state}))},true)})()` }} />
         <script dangerouslySetInnerHTML={{ __html: "(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()" }} />
       </head>
-      <body>{children}</body>
+      <body id="top">{children}</body>
     </html>
   );
 }

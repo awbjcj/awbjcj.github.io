@@ -4,6 +4,7 @@ import {
   ExperienceSection,
   HeroSection,
   LiveProductsSection,
+  Masthead,
   PrinciplesSection,
   ProjectsSection,
   ResumeSection,
@@ -39,6 +40,7 @@ export default function Home() {
     <PortfolioProvider>
       <SiteHeader />
       <main id="main-content" className="main-content" tabIndex={-1}>
+        <Masthead />
         <HeroSection />
         <PrinciplesSection />
         <LiveProductsSection />

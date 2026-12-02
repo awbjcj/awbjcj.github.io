@@ -1,6 +1,6 @@
 export const featuredProjectIds = ["vsda", "release", "resume", "requirements", "enterprise", "food"] as const;
 export type CaseStudyId = typeof featuredProjectIds[number];
-export type PlaybackCopy = Record<"play" | "pause" | "resume" | "replay" | "ready" | "running" | "paused" | "done" | "reduced" | "overview", string>;
+export type PlaybackCopy = Record<"play" | "pause" | "resume" | "replay" | "ready" | "running" | "paused" | "done" | "reduced" | "overview" | "fit" | "connections" | "index", string>;
 export type ArchitectureCopy = {
   title: string; description: string;
   nodes: Record<string, { title: string; detail: string }>;
@@ -24,7 +24,7 @@ type CasebookConfig = {
 export const casebookConfig: CasebookConfig = {
   "introduction": "I build AI applications in Python and TypeScript for engineering teams and everyday tasks.",
   "labels": {
-    "projects": "Projects",
+    "projects": "Featured projects",
     "selectProject": "Choose a project",
     "allProjects": "All engineering work",
     "summary": "What it does",
@@ -35,7 +35,7 @@ export const casebookConfig: CasebookConfig = {
     "resume": "Résumé",
     "contact": "Contact",
     "private": "Private repository",
-    "architecture": "Project workflow",
+    "architecture": "View architecture",
     "approach": "Engineering approach",
     "diagramHint": "Swipe or scroll to see the full diagram. Keyboard users can focus it and use the arrow keys.",
     "playback": {
@@ -48,7 +48,10 @@ export const casebookConfig: CasebookConfig = {
       "paused": "Playback paused.",
       "done": "Example complete. The full diagram remains visible.",
       "reduced": "Motion is off in your device preferences.",
-      "overview": "View all diagrams"
+      "overview": "Diagram atlas",
+      "fit": "Fit full diagram",
+      "connections": "Read diagram connections",
+      "index": "Project index"
     }
   },
   "projects": {
@@ -504,7 +507,7 @@ export const casebookConfig: CasebookConfig = {
 export const casebookChinese: CasebookConfig = {
   "introduction": "我用 Python 和 TypeScript 开发 AI 应用，处理工程团队的工作，也解决日常任务。",
   "labels": {
-    "projects": "项目",
+    "projects": "精选项目",
     "selectProject": "选择项目",
     "allProjects": "查看全部工程项目",
     "summary": "项目做什么",
@@ -515,7 +518,7 @@ export const casebookChinese: CasebookConfig = {
     "resume": "简历",
     "contact": "联系",
     "private": "私有仓库",
-    "architecture": "项目工作流",
+    "architecture": "查看架构图",
     "approach": "工程方法",
     "diagramHint": "左右滑动或滚动可查看完整图表；使用键盘时，聚焦图表后按方向键。",
     "playback": {
@@ -528,7 +531,10 @@ export const casebookChinese: CasebookConfig = {
       "paused": "播放已暂停。",
       "done": "演示结束，完整图表仍可查看。",
       "reduced": "设备已启用减少动态效果。",
-      "overview": "查看全部图表"
+      "overview": "架构图集",
+      "fit": "缩放以显示全图",
+      "connections": "阅读图中的连接关系",
+      "index": "项目索引"
     }
   },
   "projects": {

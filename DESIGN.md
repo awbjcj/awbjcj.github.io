@@ -225,12 +225,10 @@ The character is direct and technical without becoming a terminal imitation. Hea
 
 ### Hierarchy
 
-- **Display:** the large work title uses the frontmatter's proportional desktop formula, with a narrow-layout size (38px) at (1100px) and below, then (32px) at (700px) and below. The formula uses `--u: calc(100vw / 1672)`.
-- **Headline:** fluid section headings use the recorded clamp and become (30px) on mobile. Their line height stays compact.
-- **Title:** project and experience row headings use the recorded fluid role, becoming (23px) on mobile. Supporting subheads commonly sit at (18–24px), according to their level.
-- **Body:** the base role is the default reading style; long project descriptions use `body-long`, with a maximum line length (72ch). The reading size stays (17px) on mobile. Section descriptions use a shorter measure (65ch).
-- **Label:** regular sentence-case labels support fields and metadata. Technology tags are a separate compact treatment, not a replacement for prose.
-- **Technical:** meaningful technical wording and keyboard shortcuts use mono. The technical masthead line switches to the sans stack on mobile; ordinary descriptions and headings do not become monospace.
+- The masthead uses two lines of display type beside the campus drawing. Featured-project titles use the smaller display token.
+- Section and row headings use the fluid section and title tokens.
+- Paragraphs use the body token in both languages. Long descriptions have a maximum measure of 72ch.
+- Field labels, technology tags, and metadata use the supporting type sizes. The monogram and workflow step numbers use JetBrains Mono.
 
 **The Meaningful Mono Rule.** Use mono for technical notation and key commands, while preserving the sans reading hierarchy for titles, explanation, and navigation.
 
@@ -238,9 +236,9 @@ The character is direct and technical without becoming a terminal imitation. Hea
 
 The reusable spatial grammar is an open document: align related content in reading tracks, separate groups with thin rules, and let whitespace distinguish sections. Long rows use asymmetric heading/detail columns; paired groups use equal tracks. These are content structures, not a grid of raised cards.
 
-The CSS mixes proportional desktop measurements (`--u`) with fixed reading and control dimensions. The common gutter is `clamp(20px, 2.8vw, 64px)`, changing to (28px) at (1100px) and (20px) at (700px). Common gaps are the frontmatter's recorded spacing steps; row gaps use (42px), and ordinary section padding uses (76px) before narrower overrides.
+The navigation bar, masthead, casebook, and lower sections share a centered frame up to 94rem wide. Section spacing ranges from 2.5rem to 4.5rem. The desktop masthead pairs the introduction and résumé download with the campus illustration.
 
-At the compact desktop band (1101–1450px), detail typography and selected column gaps tighten. At (1100px) and below, the document relaxes into fewer tracks, controls gain minimum height (44px), and explanatory text gains more leading. Project diagrams retain their authored geometry in a local horizontal scroll region when the available column is narrower than their font-relative canvas. At (700px) and below, content rows, contact channels, and paired product groups become a single reading column; long titles wrap naturally, and controls remain visibly labeled. Page-specific rail proportions and first-viewport assembly belong in the surface brief.
+At 72rem the project rail becomes a labeled native selector. At 60rem the narrative and diagram stack. At 44rem product groups and catalog rows become single columns. Narrow diagram frames offer reading-size panning and a full-diagram view.
 
 When tracks stack, preserve their source order and all labels and connectors. A narrow screen changes the geometry, not the information hierarchy.
 
@@ -268,11 +266,11 @@ Trial fields use a visible label, themed surface and ink, strong stroke, control
 
 ### Navigation
 
-Section navigation is plain text with generous hit areas. Hover turns the link engineering blue and underlines it. The selected treatment adds an underline (2px), offset (9px), without a filled tab shell. Project tabs use a small square marker (9px), blue selected text, and a filled selected square; the selected tab hides its supporting detail. Their keyboard behavior supports arrows, Home, and End. On mobile, the project tabs become a labeled native select with minimum height (48px).
+The desktop navigation bar stays in view on sufficiently tall screens. The current section has an underline and an accessible location state. Keyboard users can move between project tabs with the arrow keys, Home, and End. A blue leading rule and tinted background mark the selected tab while its description stays visible. Quick navigation opens from the header or with Ctrl/Cmd+K.
 
 ### Chips
 
-Technology tags are static, compact field-tinted labels: tag radius, padding (1px 6px), and no border. They wrap as a group, and become slightly roomier on mobile (3px 7px). Pass/review route labels are separate functional chips with strokes, text, and icons. Neither tag family is styled as an interactive filter.
+The catalog and case studies use the same compact technology tags. Tags wrap as a group and use the inset surface behind reading ink.
 
 ### Cards / Containers
 
@@ -282,9 +280,9 @@ The project catalog's “cards” are open ruled rows: no enclosing rectangle, r
 
 Each project owns its authored topology, while the SVG renderer shares node, connector, label, and legend primitives. Ordinary nodes use the node radius, a structural-rule stroke, a strong short title, and smaller detail text. Focal nodes and decision diamonds use engineering-blue outlines and the inset field. Stores add an internal curved rule; context nodes use a dashed outline. Numbered narrative workflow indices remain outside the diagram and use tabular numerals. Arrowed connectors use connection blue; solid and dashed relationships have meanings stated in each project's legend. Node and connector strokes are (1.2px), with focal outlines (1.6px).
 
-Project selection is instant, including keyboard navigation. Readers can explicitly play an example path, pause, resume, or replay it. A decorative token follows authored relationships once, at (760ms) per relationship, using transform and opacity. Complete nodes and base routes remain visible. Page hiding pauses playback; reduced motion cancels it and disables the controls. Initial rendering and printing are static. The React view and standalone atlas share one scoped playback controller.
+Readers can play, pause, resume, or replay a single example. The token follows each connection for 1.2 seconds while the active stroke thickens. Page hiding pauses the example. Reduced motion cancels playback. The project sheet and bilingual atlas share the same controller.
 
-The diagrams use content-fit canvases sized in `em` from the body reading token. At the default browser setting their minimum width is (595px). Rendered node titles match body text (17px), details use approximately (16px), and edge labels and legends use approximately (15px). The complete canvas grows with browser font preferences; authored wrapping keeps English and Simplified Chinese inside the nodes. Narrow columns keep the topology intact inside a labeled, focusable region that supports local keyboard panning. A visible hint explains scrolling when the diagram column is narrow. SVG title, description, and caption supply context; print fits the complete diagram to the available width. Topology ownership and the current project stories belong in the surface brief and content files.
+The default reading canvas is 595px wide at standard font settings and grows with the browser font preference. Node titles match body text. A narrow frame supports keyboard panning and a native checkbox fits the complete drawing. A disclosure lists each connection and its label. Each language has its own atlas index and each project links to its translation.
 
 ### Quick Navigation
 

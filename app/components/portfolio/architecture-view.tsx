@@ -60,7 +60,16 @@ function Node({ node, copy }: { node: DiagramNode; copy: ArchitectureCopy["nodes
   </g>;
 }
 
-export function ArchitectureView({ projectId, copy, hint, playback }: { projectId: CaseStudyId; copy: ArchitectureCopy; hint: string; playback: PlaybackCopy }) {
+type ArchitectureProps = {
+  projectId: CaseStudyId;
+  locale: string;
+  copy: ArchitectureCopy;
+  hint: string;
+  playback: PlaybackCopy;
+  inAtlas?: boolean;
+};
+
+export function ArchitectureView({ projectId, locale, copy, hint, playback, inAtlas }: ArchitectureProps) {
   const instance = useId().replace(/[^a-zA-Z0-9]/g, "");
   const prefix = `${projectId}-${instance}`;
   const spec = projectDiagrams[projectId];
@@ -72,9 +81,10 @@ export function ArchitectureView({ projectId, copy, hint, playback }: { projectI
   return <figure ref={figure} className="architecture-figure" data-project-diagram={projectId} data-diagram-type={spec.type} data-playback-copy={JSON.stringify(playback)} data-playback-state="ready">
     <div className="diagram-toolbar">
       <div className="diagram-playback-actions"><button className="button button-outline" type="button" data-diagram-play disabled>{playback.play}</button><button className="button button-outline" type="button" data-diagram-replay disabled>{playback.replay}</button></div>
-      <a className="diagram-overview-link" href={`/project-architectures.html#${projectId}-${/\p{Script=Han}/u.test(copy.title) ? "zh-CN" : "en"}`} target="_blank" rel="noreferrer">{playback.overview}</a>
+      <a className="diagram-overview-link" href={inAtlas ? `#index-${locale}` : `/project-architectures.html#${projectId}-${locale}`}>{inAtlas ? playback.index : playback.overview}</a>
     </div>
     <p className="diagram-playback-status" data-diagram-status role="status" aria-live="polite">{playback.ready}</p>
+    <label className="diagram-fit"><input type="checkbox" />{playback.fit}</label>
     <p className="diagram-hint">{hint}</p>
     {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- A scrollable region needs keyboard focus so arrow keys can pan it. */}
     <div className="diagram-scroll" role="region" aria-label={copy.title} tabIndex={0}>
@@ -110,7 +120,7 @@ export function ArchitectureView({ projectId, copy, hint, playback }: { projectI
         })}
         {spec.nodes.map(node => <Node key={node.id} node={node} copy={copy.nodes[node.id]} />)}
         {spec.type === "sequence" ? <text x="16" y="700" className="diagram-control-note">{copy.labels.controls}</text> : null}
-        <circle r="4" cx="0" cy="0" className="diagram-motion-token" data-diagram-token aria-hidden="true" />
+        <circle r="6" cx="0" cy="0" className="diagram-motion-token" data-diagram-token aria-hidden="true" />
         <g className="diagram-legend">
           <line className="diagram-lane-rule" x1="16" x2="544" y1={spec.height - 44} y2={spec.height - 44} />
           <line className="diagram-edge" x1="16" x2="44" y1={spec.height - 20} y2={spec.height - 20} />
@@ -120,6 +130,13 @@ export function ArchitectureView({ projectId, copy, hint, playback }: { projectI
         </g>
       </svg>
     </div>
+    <details className="diagram-transcript">
+      <summary>{playback.connections}</summary>
+      <ul>{spec.edges.map((edge, index) => <li key={index}>
+        {copy.nodes[edge.from].title} <span>→</span> {copy.nodes[edge.to].title}
+        {edge.label && <small>{copy.labels[edge.label]}</small>}
+      </li>)}</ul>
+    </details>
     <figcaption className="diagram-note">{copy.note}</figcaption>
   </figure>;
 }

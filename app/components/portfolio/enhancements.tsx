@@ -47,7 +47,7 @@ export function CommandMenu() {
     <>
       <button className="command-trigger" type="button" onClick={openMenu} aria-label={copy.open} aria-haspopup="dialog" aria-controls="portfolio-command-menu" title={`${copy.open} (⌘K / Ctrl+K)`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
-        <span>{copy.open}</span><kbd>Ctrl / ⌘ K</kbd>
+        <span>{copy.open}</span>
       </button>
       <dialog ref={dialog} id="portfolio-command-menu" className="command-dialog" aria-labelledby="command-title" aria-describedby="command-hint">
         <div className="command-heading"><h2 id="command-title">{copy.title}</h2><button type="button" onClick={() => dialog.current?.close()} aria-label={copy.close}><TechnicalIcon name="cross" /></button></div>
